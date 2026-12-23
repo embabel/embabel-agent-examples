@@ -279,7 +279,25 @@ Set `LOOM_BASE_URL` to the Loom server origin. Use HTTPS for remote deployments.
 ../mvnw -P enable-shell spring-boot:run -Dspring-boot.run.profiles=loom
 ```
 
-In an action, use `McpToolFactory.requiredToolByName("loom_search")` to get the tool that searches saved decisions.
+To look up the tool in a Java agent, construct a `SpringAiMcpToolFactory` from the injected `List<McpSyncClient>` and call `requiredToolByName("loom_search")` on that instance:
+
+```java
+import com.embabel.agent.api.tool.Tool;
+import com.embabel.agent.spi.support.springai.SpringAiMcpToolFactory;
+import com.embabel.agent.tools.mcp.McpToolFactory;
+import io.modelcontextprotocol.client.McpSyncClient;
+import java.util.List;
+
+// Inject List<McpSyncClient> in your agent constructor and retain the factory:
+private final McpToolFactory mcpToolFactory;
+
+public MyAgent(List<McpSyncClient> mcpSyncClients) {
+    this.mcpToolFactory = new SpringAiMcpToolFactory(mcpSyncClients);
+}
+
+// Then inside an @Action method:
+Tool searchDecisions = mcpToolFactory.requiredToolByName("loom_search");
+```
 
 ---
 
