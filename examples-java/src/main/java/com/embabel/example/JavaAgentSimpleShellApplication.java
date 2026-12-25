@@ -24,7 +24,7 @@ import java.util.Map;
 
 /**
  * Spring Boot application that provides an interactive command-line shell for Embabel agents
- * with Star Wars themed logging.
+ * with Severance themed logging.
  * <br>
  * This is a simple example application demonstrating how to set up an Embabel agent
  * environment with a customized logging theme.
@@ -49,13 +49,13 @@ public class JavaAgentSimpleShellApplication {
     /**
      * Application entry point.
      *
-     * <p>Starts the Spring Boot application with an interactive shell interface,
-     * Star Wars themed logging.
+     * <p>Starts the Spring Boot application with an interactive shell interface
+     * and Severance themed logging.
      *
      * @param args command line arguments passed to the application
      */
     public static void main(String[] args) {
-        SpringApplication app = new SpringApplication(JavaAgentShellApplication.class);
+        SpringApplication app = new SpringApplication(JavaAgentSimpleShellApplication.class);
         app.setDefaultProperties(Map.of(
                 "embabel.agent.logging.personality", LoggingThemes.SEVERANCE
         ));
