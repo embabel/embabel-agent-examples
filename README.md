@@ -225,6 +225,25 @@ spring:
               args: [mcp, gateway, run]
 ```
 
+##### Connect to a remote MCP server
+
+The Java examples include a [Loom](https://github.com/ClickHouse/loom) example that lets an agent search saved team decisions over a remote, authenticated MCP connection. It only loads with the `loom` Spring profile:
+
+- [`application-loom.yml`](examples-java/src/main/resources/application-loom.yml) defines a Streamable HTTP connection named `loom`
+- [`LoomMcpConfiguration`](examples-java/src/main/java/com/embabel/example/loom/LoomMcpConfiguration.java) adds the bearer header to that connection only
+- [`LoomDecisions`](examples-java/src/main/java/com/embabel/example/loom/LoomDecisions.java) gets the `loom_search` tool from a `SpringAiMcpToolFactory` built from the injected `List<McpSyncClient>`
+- [`LoomShellCommands`](examples-java/src/main/java/com/embabel/example/loom/LoomShellCommands.java) adds the `loom-search` and `loom-ask` shell commands
+
+Start with a running Loom server and a viewer token scoped to the namespace that holds the decisions. Set `LOOM_BASE_URL` to the server origin (use HTTPS for remote deployments) and `LOOM_API_KEY` to the token, then start the Java shell from `examples-java` with the `loom` profile:
+
+```bash
+export LOOM_BASE_URL=https://loom.example.com
+export LOOM_API_KEY=<viewer token>
+../mvnw -P enable-shell spring-boot:run -Dspring-boot.run.profiles=loom
+```
+
+In the shell, `loom-search --query "event storage"` calls the tool directly and `loom-ask --question "Which database did we pick for events?"` lets the LLM use it.
+
 ---
 
 ## Setting up MCP Tools

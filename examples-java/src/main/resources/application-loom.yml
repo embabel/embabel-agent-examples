@@ -1,0 +1,15 @@
+# application-loom.yml
+#
+# Connects to a ClickHouse Loom server over Streamable HTTP.
+# LoomMcpConfiguration adds the bearer token to this connection only.
+#
+spring:
+  ai:
+    mcp:
+      client:
+        type: SYNC
+        streamable-http:
+          connections:
+            loom:
+              url: ${LOOM_BASE_URL}
+              endpoint: "/mcp?toolset=readonly"
